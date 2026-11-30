@@ -1,7 +1,10 @@
 #include "config.h"
+#include "secrets.h"
 #include "src/core/logger.h"
 #include "src/core/system_metrics.h"
 #include "src/core/watchdog.h"
+#include "src/network/ntp_sync.h"
+#include "src/network/wifi_manager.h"
 
 namespace {
 
@@ -20,19 +23,26 @@ void setup() {
                          static_cast<unsigned long>(ESP.getFlashChipSize() / (1024UL * 1024UL)));
 
   netwatch::watchdog::init(WDT_TIMEOUT_SECONDS);
-  netwatch::metrics::logSummary();
+  netwatch::wifi::init(WIFI_SSID, WIFI_PASSWORD, WIFI_RECONNECT_INTERVAL_MS);
+  netwatch::ntp::init(NTP_SERVER_PRIMARY,
+                      NTP_SERVER_SECONDARY,
+                      NTP_GMT_OFFSET_SEC,
+                      NTP_DAYLIGHT_OFFSET_SEC);
+  netwatch::metrics::logSummary(netwatch::wifi::isConnected(), netwatch::wifi::getRssi());
 
   gLastMetricsMs = millis();
-  netwatch::logger::info(kTag, "Core initialization complete");
+  netwatch::logger::info(kTag, "Core and network initialization complete");
 }
 
 void loop() {
   netwatch::watchdog::feed();
+  netwatch::wifi::update();
+  netwatch::ntp::update(netwatch::wifi::isConnected());
 
   const uint32_t nowMs = millis();
   if (nowMs - gLastMetricsMs >= METRICS_INTERVAL_MS) {
     gLastMetricsMs = nowMs;
-    netwatch::metrics::logSummary();
+    netwatch::metrics::logSummary(netwatch::wifi::isConnected(), netwatch::wifi::getRssi());
   }
 
   yield();
