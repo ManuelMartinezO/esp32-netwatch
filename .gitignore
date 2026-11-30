@@ -1,0 +1,30 @@
+# Credentials & local secrets (NEVER commit)
+secrets.h
+esp32_netwatch/secrets.h
+
+# Arduino IDE / arduino-cli build artifacts
+build/
+*.bin
+*.elf
+*.hex
+*.map
+*.o
+*.d
+*.ino.cpp
+*.partitions.bin
+*.bootloader.bin
+
+# Local assistant context (remove this line if you want to track it in Git)
+GEMINI.md
+
+# Editor & IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
