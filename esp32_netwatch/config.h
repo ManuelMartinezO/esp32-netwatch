@@ -9,7 +9,7 @@
 // ============================================================================
 
 constexpr const char* APP_NAME = "esp32-netwatch";
-constexpr const char* APP_VERSION = "0.1.0-dev";
+constexpr const char* APP_VERSION = "0.1.0";
 
 // Serial console
 constexpr uint32_t SERIAL_BAUD_RATE = 115200;
@@ -40,7 +40,7 @@ constexpr MonitorTargetConfig MONITOR_TARGETS[] = {
   {"Cloudflare", "https://1.1.1.1/cdn-cgi/trace", 200},
   {"Example",    "http://example.com",            200},
   // Uncomment to test DOWN detection and consecutive failure counting:
-  {"TestDown",   "http://192.0.2.1",              200},
+  // {"TestDown",   "http://192.0.2.1",              200},
 };
 
 constexpr size_t MONITOR_TARGET_COUNT = sizeof(MONITOR_TARGETS) / sizeof(MONITOR_TARGETS[0]);
