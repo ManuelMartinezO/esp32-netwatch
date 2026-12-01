@@ -3,6 +3,7 @@
 #include "src/core/logger.h"
 #include "src/core/system_metrics.h"
 #include "src/core/watchdog.h"
+#include "src/monitor/monitor_engine.h"
 #include "src/network/ntp_sync.h"
 #include "src/network/wifi_manager.h"
 
@@ -28,21 +29,27 @@ void setup() {
                       NTP_SERVER_SECONDARY,
                       NTP_GMT_OFFSET_SEC,
                       NTP_DAYLIGHT_OFFSET_SEC);
+  netwatch::monitor::init(MONITOR_TARGETS,
+                          MONITOR_TARGET_COUNT,
+                          CHECK_INTERVAL_MS,
+                          HTTP_TIMEOUT_MS);
   netwatch::metrics::logSummary(netwatch::wifi::isConnected(), netwatch::wifi::getRssi());
 
   gLastMetricsMs = millis();
-  netwatch::logger::info(kTag, "Core and network initialization complete");
+  netwatch::logger::info(kTag, "Core, network, and monitor initialization complete");
 }
 
 void loop() {
   netwatch::watchdog::feed();
   netwatch::wifi::update();
-  netwatch::ntp::update(netwatch::wifi::isConnected());
+  const bool wifiConnected = netwatch::wifi::isConnected();
+  netwatch::ntp::update(wifiConnected);
+  netwatch::monitor::update(wifiConnected);
 
   const uint32_t nowMs = millis();
   if (nowMs - gLastMetricsMs >= METRICS_INTERVAL_MS) {
     gLastMetricsMs = nowMs;
-    netwatch::metrics::logSummary(netwatch::wifi::isConnected(), netwatch::wifi::getRssi());
+    netwatch::metrics::logSummary(wifiConnected, netwatch::wifi::getRssi());
   }
 
   yield();

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "src/monitor/monitor_types.h"
+
 #include <Arduino.h>
 
 // ============================================================================
@@ -31,15 +33,14 @@ constexpr int NTP_DAYLIGHT_OFFSET_SEC = 0;
 // Monitored Targets (Phase 1 - HTTP/HTTPS)
 // ============================================================================
 
-struct MonitorTargetConfig {
-  const char* name;
-  const char* url;
-  uint16_t expectedStatus;
-};
+using MonitorTargetConfig = netwatch::monitor::TargetConfig;
 
 constexpr MonitorTargetConfig MONITOR_TARGETS[] = {
-  {"Google",     "https://www.google.com", 200},
-  {"Cloudflare", "https://1.1.1.1",        200},
+  {"Google",     "https://www.google.com",        200},
+  {"Cloudflare", "https://1.1.1.1/cdn-cgi/trace", 200},
+  {"Example",    "http://example.com",            200},
+  // Uncomment to test DOWN detection and consecutive failure counting:
+  {"TestDown",   "http://192.0.2.1",              200},
 };
 
 constexpr size_t MONITOR_TARGET_COUNT = sizeof(MONITOR_TARGETS) / sizeof(MONITOR_TARGETS[0]);
