@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Optional local configuration overrides via `esp32_netwatch/config.local.h` (ignored by Git) with template `config.local.example.h` and boot-time active config logging (`config=local` / `config=default`).
+
 ## [0.1.0] - 2026-11-30
 
 ### Added

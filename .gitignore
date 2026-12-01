@@ -1,6 +1,8 @@
-# Credentials & local secrets (NEVER commit)
+# Credentials & local overrides (NEVER commit)
 secrets.h
 esp32_netwatch/secrets.h
+config.local.h
+esp32_netwatch/config.local.h
 
 # Arduino IDE / arduino-cli build artifacts
 build/

@@ -131,6 +131,8 @@ En unos segundos deberías ver la conexión al WiFi, la sincronización horaria 
 
 En `v0.1.0`, los servicios y dispositivos que quieres monitorear se definen en el arreglo `MONITOR_TARGETS` dentro de [`esp32_netwatch/config.h`](esp32_netwatch/config.h).
 
+> **Recomendado para pruebas locales (`config.local.h`):** Si quieres agregar dispositivos de tu red local o acortar intervalos sin modificar archivos versionados en Git, copia `esp32_netwatch/config.local.example.h` a `esp32_netwatch/config.local.h`. Si ese archivo existe, `config.h` lo carga automáticamente y al arrancar verás `(config=local)` en el Monitor Serial. `config.local.h` está ignorado en `.gitignore`.
+
 ### Formato de cada entrada
 
 Cada target tiene 3 campos:
@@ -300,6 +302,8 @@ esp32-netwatch/
 ├── esp32_netwatch/
 │   ├── esp32_netwatch.ino           # Orquestación mínima (setup/loop)
 │   ├── config.h                     # Targets, intervalos, timeouts y configuración NTP
+│   ├── config.local.example.h       # Plantilla opcional para pruebas/dispositivos locales
+│   ├── config.local.h               # Overrides locales opcionales (ignorado en Git)
 │   ├── secrets.example.h            # Plantilla sin credenciales
 │   ├── secrets.h                    # Credenciales reales (ignorado en Git)
 │   └── src/

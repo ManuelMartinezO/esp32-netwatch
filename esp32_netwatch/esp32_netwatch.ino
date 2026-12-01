@@ -17,7 +17,10 @@ uint32_t gLastMetricsMs = 0;
 void setup() {
   netwatch::logger::init(SERIAL_BAUD_RATE);
 
-  netwatch::logger::info(kTag, "Booting %s v%s", APP_NAME, APP_VERSION);
+  netwatch::logger::info(kTag, "Booting %s v%s (config=%s)",
+                         APP_NAME,
+                         APP_VERSION,
+                         USING_LOCAL_CONFIG ? "local" : "default");
   netwatch::logger::info(kTag, "Reset reason: %s | CPU: %lu MHz | Flash: %lu MB",
                          netwatch::metrics::getResetReasonString(),
                          static_cast<unsigned long>(ESP.getCpuFreqMHz()),
